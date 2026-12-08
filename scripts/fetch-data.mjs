@@ -345,7 +345,7 @@ async function main() {
     const cohorts = await fetchMegafilterCohorts();
     launchCohorts = cohorts.map((c) => summarizeCohort(c.id, c.label, c.pools));
     cohortNote =
-      'Cohorts are true denominators: every pool created in the window, status measured now. Survival = reserve ≥ $1,000 and 24h volume ≥ $100.';
+      'Cohorts are the newest 500 pools created in each window (500-pool cap), status measured now. Survival = reserve ≥ $1,000 and 24h volume ≥ $100.';
   } else {
     let pools = [];
     try {

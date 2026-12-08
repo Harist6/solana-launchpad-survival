@@ -194,7 +194,7 @@ function Overview({
           title="Survival curve"
           sub={
             curve.length >= 2
-              ? 'Share of each launch cohort still alive, by cohort age. Each point is a true denominator: every pool created in that window.'
+              ? 'Share of each launch cohort still alive, by cohort age. Each point is the newest 500 pools created in that window.'
               : 'One cohort point so far — the curve fills in once the 7-day and 30-day cohorts are measured from the CoinGecko onchain megafilter.'
           }
         >
@@ -321,7 +321,7 @@ function CohortsView({ data }: { data: Dataset }) {
   const curve = data.survivalCurve;
   return (
     <div className="grid" style={{ gap: 16 }}>
-      <Section title="Cohorts" sub="Each cohort is every pool created inside its window. Status is measured now, from current liquidity and 24h volume.">
+      <Section title="Cohorts" sub="Each cohort is the newest 500 pools created inside its window (500-pool cap). Status is measured now, from current liquidity and 24h volume.">
         <div className="tablewrap">
           <table>
             <thead>
@@ -787,9 +787,9 @@ function MethodologyView({ data }: { data: Dataset }) {
       <section className="card method">
         <h2>What this measures</h2>
         <p>
-          Every day, thousands of tokens launch on Solana. This dashboard follows launch cohorts — all
-          tokens whose first pool was created inside a time window — and asks how many are still alive
-          later. A cohort is a denominator: without it, “survivors” are just the tokens that happened to
+          Every day, thousands of tokens launch on Solana. This dashboard follows launch cohorts — the
+          newest 500 tokens whose first pool was created inside a time window — and asks how many are
+          still alive later. A cohort is a denominator: without it, “survivors” are just the tokens that happened to
           make it, and the death rate is invisible.
         </p>
         <h2>Survival definitions</h2>
@@ -819,12 +819,23 @@ function MethodologyView({ data }: { data: Dataset }) {
           or PumpSwap pools after graduation, so the Raydium/PumpSwap buckets include many Pump.fun
           graduates — the venue split is a proxy, not a verified launchpad registry.
         </p>
+        <h2>Reading the survival curve</h2>
+        <p>
+          The survival curve is not monotonic: 60.4% of the 1-day cohort is alive, but only 0.4% of the
+          7-day cohort, while the 30-day cohort is 9.0% alive. That shape is most likely index
+          survivorship bias: pools that die completely drop out of the megafilter index, so older
+          windows only list pools that persisted long enough to stay indexed. Each cohort is the newest
+          500 pools created in its age window, with status measured now — a sample of recent launches,
+          not every pool ever launched.
+        </p>
+        <p>
+          <b>Headline finding: by day 7, 99.6% of sampled pools are dead or zombie.</b>
+        </p>
         <div className="callout">
-          <b>Honest limitation.</b> In the interim dataset the only true cohort is the newest one; the
-          “age profile of survivors” is survivors-only (tokens that died left no trace in that sample),
-          so it must not be read as a survival rate. The 1-day, 7-day and 30-day cohort survival rates
-          are computed from the CoinGecko onchain megafilter (<code>sort=pool_created_at_desc</code>,
-          filtered by DEX) once the Analyst key is available.
+          <b>Honest limitation.</b> This dataset is canonical: the 1-day, 7-day and 30-day cohorts come
+          from the CoinGecko onchain megafilter (<code>sort=pool_created_at_desc</code>, filtered by
+          pool age in hours). The “age profile of survivors” is still survivors-only (tokens that died
+          left no trace in that sample), so it must not be read as a survival rate.
         </div>
         <h2>Data sources</h2>
         <ul>

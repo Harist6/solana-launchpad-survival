@@ -250,7 +250,7 @@ async function fetchMegafilterCohorts() {
     const pools = [];
     const seen = new Set();
     for (let page = 1; page <= 300; page++) {
-      const j = await cgProGet(`/onchain/networks/solana/pools/megafilter?sort=pool_created_at_desc&page=${page}`);
+      const j = await cgProGet(`/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&include=base_token,quote_token,dex&pool_created_hour_min=${w.lo * 24}&pool_created_hour_max=${w.hi * 24}&page=${page}`);
       const items = j.data || [];
       if (!items.length) break;
       const tokens = tokenLookup(j.included);
@@ -404,7 +404,7 @@ async function main() {
       solChange24h: solPrice?.change24h ?? null,
       sources: KEY
         ? [
-            'CoinGecko API (Pro): /onchain/networks/solana/pools/megafilter',
+            'CoinGecko API (Pro): /onchain/pools/megafilter?networks=solana',
             'CoinGecko API: /coins/markets (category=solana-ecosystem)',
             'CoinGecko API: /simple/price',
             'CoinGecko onchain data via GeckoTerminal public API: /networks/solana/tokens/{address}/pools, /pools/{address}/ohlcv',

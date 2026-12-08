@@ -15,7 +15,7 @@
       "aliveVolumeH24Usd": 100,
       "zombieReserveUsd": 100
     },
-    "cohortNote": "Cohorts are true denominators: every pool created in the window, status measured now. Survival = reserve ≥ $1,000 and 24h volume ≥ $100.",
+    "cohortNote": "Cohorts are the newest 500 pools created in each window (500-pool cap), status measured now. Survival = reserve ≥ $1,000 and 24h volume ≥ $100.",
     "hasFullCohorts": true
   },
   "launchCohorts": [

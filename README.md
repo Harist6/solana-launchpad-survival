@@ -5,7 +5,7 @@
 A cohort study of Solana token launches, built on CoinGecko onchain data. Each launch cohort is a sample: the newest 500 pools created inside a time window, with survival measured from current liquidity and 24h volume. Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) (Analytics track, CoinGecko × Solana, Superteam Earn).
 
 **Live app:** https://harist6.github.io/solana-launchpad-survival/
-**Demo video:** _(coming soon — max 3 minutes)_
+**Demo video:** [Solana Launchpad Survival — Long Tail Hackathon Demo](https://youtu.be/Xmqhk-Xex-Y) (2:20)
 
 ## What it does
 

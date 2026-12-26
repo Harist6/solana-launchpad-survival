@@ -782,6 +782,10 @@ function DetailView({ data, detail, onBack }: { data: Dataset; detail: Exclude<D
 
 function MethodologyView({ data }: { data: Dataset }) {
   const t = data.meta.thresholds;
+  const pct = (id: string) => data.launchCohorts.find((c) => c.id === id)?.survivalPct;
+  const d1 = pct('d1');
+  const d7 = pct('d7');
+  const d30 = pct('d30');
   return (
     <div className="grid" style={{ gap: 16 }}>
       <section className="card method">
@@ -821,15 +825,23 @@ function MethodologyView({ data }: { data: Dataset }) {
         </p>
         <h2>Reading the survival curve</h2>
         <p>
-          The survival curve is not monotonic: 60.4% of the 1-day cohort is alive, but only 0.4% of the
-          7-day cohort, while the 30-day cohort is 9.0% alive. That shape is most likely index
+          The survival curve is not monotonic: {d1}% of the 1-day cohort is alive, but only {d7}% of the
+          7-day cohort, while the 30-day cohort is {d30}% alive. That shape is most likely index
           survivorship bias: pools that die completely drop out of the megafilter index, so older
           windows only list pools that persisted long enough to stay indexed. Each cohort is the newest
           500 pools created in its age window, with status measured now — a sample of recent launches,
           not every pool ever launched.
         </p>
         <p>
-          <b>Headline finding: by day 7, 99.6% of sampled pools are dead or zombie.</b>
+          <b>
+            Headline finding: by day 7, {d7 != null ? Math.round((100 - d7) * 10) / 10 : '—'}% of sampled
+            pools are dead or zombie.
+          </b>
+        </p>
+        <p>
+          This snapshot was refreshed on 26 Dec 2026 with the same method. In the previous snapshot
+          (8 Dec 2026) survival was 60.4% at day 1, 0.4% at day 7 and 9.0% at day 30 — the first day
+          has gotten harsher, while week one remains a graveyard.
         </p>
         <div className="callout">
           <b>Honest limitation.</b> This dataset is canonical: the 1-day, 7-day and 30-day cohorts come
